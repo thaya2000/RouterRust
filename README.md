@@ -22,39 +22,15 @@ Your 4G home router, in a calm Windows app.
 
 <br>
 
-<div align="center">
+## ✨ Features
 
-<table>
-<tr>
-<td width="33%" valign="top" align="center">
+- **Monitor:** signal, live speed, monthly data and a built-in speed test.
+- **Manage:** Wi-Fi, connected devices, messages and mobile settings.
+- **Protect:** device blocking, family offline hours and website rules.
 
-**Monitor**
+[See every feature](FEATURES.md)
 
-Signal, live speed,<br>monthly data and<br>a built-in speed test
-
-</td>
-<td width="33%" valign="top" align="center">
-
-**Manage**
-
-Wi-Fi, connected devices,<br>messages and<br>mobile settings
-
-</td>
-<td width="33%" valign="top" align="center">
-
-**Protect**
-
-Device blocking,<br>family offline hours<br>and website rules
-
-</td>
-</tr>
-</table>
-
-</div>
-
-<p align="center"><a href="FEATURES.md">See every feature</a></p>
-
-## Get started
+## 🚀 Get started
 
 1. Connect your PC to your router.
 2. Download and open `routerrust.exe`.
@@ -63,17 +39,14 @@ Device blocking,<br>family offline hours<br>and website rules
 > [!NOTE]
 > The app is not code signed. If Windows warns you, press **More info**, then **Run anyway**.
 
-## Good to know
+## 💡 Good to know
 
 - Made for a Dialog 4G router with a ZTE-style web page at `192.168.8.1`. Other models may not work.
 - The guest network connects but may have no internet. Offline hours may not block the internet.
 - Your password goes to your router. It is saved on your PC only if you choose **Remember me**.
 - The speed test uses Cloudflare's servers and about 30 MB of data per run.
 
-<details>
-<summary><b>Build from source</b></summary>
-
-<br>
+## 🛠️ Build from source
 
 You need [Node.js](https://nodejs.org) and [Rust](https://rustup.rs).
 
@@ -84,8 +57,6 @@ npm run app      # development app (only debug builds may connect to 127.0.0.1)
 npm test         # Rust tests against the fake router
 npm run dist     # Windows installer
 ```
-
-</details>
 
 <br>
 
