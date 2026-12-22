@@ -22,6 +22,8 @@ Your 4G home router, in a calm Windows app.
 
 <br>
 
+<div align="center">
+
 <table>
 <tr>
 <td width="33%" valign="top" align="center">
@@ -47,6 +49,8 @@ Device blocking,<br>family offline hours<br>and website rules
 </td>
 </tr>
 </table>
+
+</div>
 
 <p align="center"><a href="FEATURES.md">See every feature</a></p>
 
@@ -86,5 +90,5 @@ npm run dist     # Windows installer
 <br>
 
 <div align="center">
-<sub>Router handling is ported from <a href="https://github.com/PramithaMJ/RouterDeck">RouterDeck</a> by Pramitha Jayasooriya (<a href="THIRD-PARTY-RouterDeck-LICENSE">MIT</a>).<br>A personal project, not made or endorsed by Dialog or ZTE.</sub>
+<sub>A personal project, not made or endorsed by Dialog or ZTE.</sub>
 </div>
