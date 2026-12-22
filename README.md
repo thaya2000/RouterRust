@@ -16,7 +16,7 @@ Your 4G home router, in a calm Windows app.
 
 <br>
 
-<img src="docs/overview.png" width="880" alt="RouterRust overview screen with live speed graph and signal readings">
+<img src="docs/tour.gif" width="880" alt="A tour of the RouterRust screens: overview, speed test, devices, Wi-Fi and family">
 
 </div>
 
