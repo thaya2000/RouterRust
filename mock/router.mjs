@@ -34,7 +34,7 @@ let children = [];
 let allowed = [{ id: "1", name: "School", site: "https://example.edu" }];
 let ussdReply = "";
 const stations = [
-  { mac_addr: "A4:83:E7:11:22:33", hostname: "Thaya-Laptop", ip_addr: "192.168.8.101" },
+  { mac_addr: "A4:83:E7:11:22:33", hostname: "My-Laptop", ip_addr: "192.168.8.101" },
   { mac_addr: "F0:18:98:44:55:66", hostname: "Pixel-Phone", ip_addr: "192.168.8.102" },
 ];
 

@@ -130,7 +130,7 @@ impl Client {
         p.extend_from_slice(params);
         let result = text(&self.post("/goform/goform_set_cmd_process", &p)?, "result");
         match result.as_str() {
-            "" | "success" | "0" => Ok(()),
+            "success" | "0" => Ok(()), // an empty reply proves nothing
             r if r.to_lowercase().contains("login") => Err(Self::session_expired()),
             _ => Err(err("rejected", "The router rejected that change.")),
         }

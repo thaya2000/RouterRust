@@ -24,12 +24,22 @@ fn parse(output: &str) -> Reply {
     Reply { line, ms }
 }
 
+/// The full path, so a "ping.exe" dropped next to the app is never run instead.
+fn system_ping() -> Result<std::path::PathBuf> {
+    let mut dir = [0u16; 260];
+    let len = unsafe { windows::Win32::System::SystemInformation::GetSystemDirectoryW(Some(&mut dir)) } as usize;
+    if len == 0 || len >= dir.len() {
+        return Err(err("unsupported", "Couldn't run ping on this computer."));
+    }
+    Ok(std::path::PathBuf::from(String::from_utf16_lossy(&dir[..len])).join("ping.exe"))
+}
+
 pub fn once(host: &str) -> Result<Reply> {
     let host = host.trim();
     if !valid(host) {
         return Err(err("validation", "Enter a website or address, like google.com or 8.8.8.8."));
     }
-    let mut cmd = Command::new("ping.exe");
+    let mut cmd = Command::new(system_ping()?);
     cmd.args(["-n", "1", "-w", "2000", host]);
     #[cfg(windows)]
     {

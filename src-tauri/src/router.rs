@@ -596,7 +596,15 @@ pub fn add_site(c: &Client, site: &str) -> Result<()> {
     c.action("URL_FILTER_ADD", &[("addURLFilter", s)])
 }
 
-pub fn remove_site(c: &Client, index: u32) -> Result<()> {
+/// Rules are deleted by position, so make sure the position still holds what was clicked.
+fn list_changed() -> crate::client::Error {
+    invalid("The list changed. Check it and try again.")
+}
+
+pub fn remove_site(c: &Client, index: u32, site: &str) -> Result<()> {
+    if security(c)?["sites"][index as usize] != site {
+        return Err(list_changed());
+    }
     c.action("URL_FILTER_DELETE", &[("url_filter_delete_id", &format!("{index};"))])
 }
 
@@ -639,7 +647,11 @@ pub fn add_forward(c: &Client, ip: &str, start: u16, end: u16, protocol: &str, n
     )
 }
 
-pub fn remove_forward(c: &Client, index: u32) -> Result<()> {
+pub fn remove_forward(c: &Client, index: u32, ip: &str, start: &str) -> Result<()> {
+    let now = security(c)?;
+    if !now["forwards"].as_array().is_some_and(|f| f.iter().any(|r| r["id"] == index && r["ip"] == ip && r["start"] == start)) {
+        return Err(list_changed());
+    }
     c.action("FW_FORWARD_DEL", &[("delete_id", &format!("{index};"))])
 }
 

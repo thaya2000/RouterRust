@@ -101,6 +101,8 @@ fn whole_journey() {
 
     router::add_site(&c, "https://youtube.com/watch").unwrap();
     router::add_forward(&c, "192.168.8.101", 22, 22, "TCP", "ssh").unwrap();
+    assert!(router::remove_site(&c, 0, "not-that-one.com").is_err());
+    assert!(router::remove_forward(&c, 0, "192.168.8.250", "1").is_err());
     let s = router::security(&c).unwrap();
     assert_eq!(s["sites"][1], "youtube.com");
     assert_eq!(s["forwards"][1]["protocol"], "TCP");

@@ -53,12 +53,12 @@ commands! {
     set_limit(on: bool, gb: f64, alert: u32) -> () = |c| router::set_limit(c, on, gb, alert);
     security() -> Value = router::security;
     add_site(site: String) -> () = |c| router::add_site(c, &site);
-    remove_site(index: u32) -> () = |c| router::remove_site(c, index);
+    remove_site(index: u32, site: String) -> () = |c| router::remove_site(c, index, &site);
     set_upnp(on: bool) -> () = |c| router::set_upnp(c, on);
     set_dmz(on: bool, ip: String) -> () = |c| router::set_dmz(c, on, &ip);
     set_forwarding(on: bool) -> () = |c| router::set_forwarding(c, on);
     add_forward(ip: String, start: u16, end: u16, protocol: String, note: String) -> () = |c| router::add_forward(c, &ip, start, end, &protocol, &note);
-    remove_forward(index: u32) -> () = |c| router::remove_forward(c, index);
+    remove_forward(index: u32, ip: String, start: String) -> () = |c| router::remove_forward(c, index, &ip, &start);
     reboot() -> () = router::reboot;
     ussd(code: String, reply: bool) -> Value = |c| extra::ussd(c, &code, reply);
     ussd_cancel() -> () = extra::ussd_cancel;
@@ -98,7 +98,8 @@ fn login(app: State<App>, address: String, username: String, password: String, r
     with(&app, |c| c.login(&username, &password))?;
     if remember {
         // Signing in worked; failing to remember it shouldn't undo that.
-        let _ = saved::save(saved::RESOURCE, &address, &username, &password);
+        let router = saved::router_mac(address.trim());
+        let _ = saved::save(saved::RESOURCE, address.trim(), &username, &password, &router);
     }
     Ok(())
 }
@@ -107,16 +108,19 @@ fn login(app: State<App>, address: String, username: String, password: String, r
 #[tauri::command(async)]
 fn hello() -> Value {
     let available = saved::hello_available();
-    let entry = saved::get(saved::RESOURCE).filter(|_| available).map(|s| serde_json::json!({ "address": s.address, "username": s.username }));
+    let entry = saved::get(saved::RESOURCE).map(|s| serde_json::json!({ "address": s.address, "username": s.username }));
     serde_json::json!({ "available": available, "saved": entry })
 }
 
 #[tauri::command(async)]
-fn login_saved(app: State<App>, window: tauri::WebviewWindow) -> Result<()> {
+fn login_saved(app: State<App>) -> Result<()> {
     let entry = saved::get(saved::RESOURCE).ok_or_else(|| err("saved", "No sign-in is saved."))?;
-    saved::verify(window.hwnd().map_err(|e| err("saved", e.to_string()))?)?;
-    connect(app.clone(), entry.address)?;
-    with(&app, |c| c.login(&entry.username, &entry.password)).inspect_err(|e| {
+    let base = connect(app.clone(), entry.address.clone())?;
+    if !entry.router.is_empty() && saved::router_mac(&base) != entry.router {
+        return Err(err("saved", "This doesn't look like the router you saved. Sign in by typing your password, and only on your own network."));
+    }
+    let password = entry.password()?;
+    with(&app, |c| c.login(&entry.username, &password)).inspect_err(|e| {
         // A stale password must not use up the router's few tries a second time.
         if e.code == "auth" {
             saved::forget(saved::RESOURCE);

@@ -58,7 +58,7 @@ export function Security() {
             {data.sites.length === 0 && <Empty icon={<Ban size={28} />}>No websites are blocked.</Empty>}
             {data.sites.map((s, index) => (
               <Row key={s + index} title={s} tint="red" icon={<Globe size={18} />}>
-                <Button variant="ghost" className="icon" aria-label={`Unblock ${s}`} busy={busy === `site${index}`} onClick={() => act(`site${index}`, "remove_site", { index }, "Website unblocked")}><Trash2 size={15} /></Button>
+                <Button variant="ghost" className="icon" aria-label={`Unblock ${s}`} busy={busy === `site${index}`} onClick={() => act(`site${index}`, "remove_site", { index, site: s }, "Website unblocked")}><Trash2 size={15} /></Button>
               </Row>
             ))}
             <form className="inline" onSubmit={addSite}>
@@ -85,7 +85,7 @@ export function Security() {
               <>
                 {data.forwards.map((f) => (
                   <Row key={f.id} tint="blue" icon={<ArrowLeftRight size={18} />} title={f.note || `Port ${f.start}`} note={`${f.ip}, port ${f.start === f.end ? f.start : `${f.start} to ${f.end}`}, ${f.protocol}`}>
-                    <Button variant="ghost" className="icon" aria-label="Remove rule" busy={busy === `rule${f.id}`} onClick={() => act(`rule${f.id}`, "remove_forward", { index: f.id }, "Rule removed")}><Trash2 size={15} /></Button>
+                    <Button variant="ghost" className="icon" aria-label="Remove rule" busy={busy === `rule${f.id}`} onClick={() => act(`rule${f.id}`, "remove_forward", { index: f.id, ip: f.ip, start: f.start }, "Rule removed")}><Trash2 size={15} /></Button>
                   </Row>
                 ))}
                 <form className="inline" onSubmit={addForward}>

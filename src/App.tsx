@@ -62,7 +62,7 @@ function SignIn({ onDone, notice }: { onDone(): void; notice?: string }) {
   const watchCaps = (e: ReactKey) => setCaps(e.getModifierState("CapsLock"));
 
   const [hello, setHello] = useState<{ available: boolean; saved: { address: string; username: string } | null }>();
-  const [remember, setRemember] = useState(true);
+  const [remember, setRemember] = useState(false);
   useEffect(() => { api<NonNullable<typeof hello>>("hello").then(setHello, () => {}); }, []);
 
   const unlock = async () => {
@@ -134,15 +134,19 @@ function SignIn({ onDone, notice }: { onDone(): void; notice?: string }) {
           <Button type="submit" variant="primary" busy={busy}>{busy ? "Signing in" : <>Sign in<ArrowRight size={16} /></>}</Button>
           {hello?.saved && (
             <div className="saved">
-              <span className="or">or</span>
-              <Button type="button" busy={busy} onClick={unlock}><Fingerprint size={18} />Sign in with Windows Hello</Button>
+              {hello.available && (
+                <>
+                  <span className="or">or</span>
+                  <Button type="button" busy={busy} onClick={unlock}><Fingerprint size={18} />Sign in with Windows Hello</Button>
+                </>
+              )}
               <p>
                 Saved for {hello.saved.username} at {hello.saved.address}.{" "}
                 <button type="button" onClick={async () => { await api("forget_saved"); setHello({ ...hello, saved: null }); }}>Forget</button>
               </p>
             </div>
           )}
-          <small><Shield size={13} />Your password goes only to your router. If saved, Windows stores it on this PC.</small>
+          <small><Shield size={13} />Only sign in on your own network: the router connection is not encrypted. A remembered password is locked with Windows Hello.</small>
         </form>
       </div>
     </main>
